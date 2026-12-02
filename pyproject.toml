@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kpi-guard"
+version = "0.1.0"
+description = "Versioned KPI definitions with change control for manufacturing dashboards"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Md Nur Hasan Mamun"}]
+keywords = ["kpi", "data-governance", "business-intelligence", "manufacturing", "nist-ai-rmf"]
+dependencies = ["pandas>=2.0", "numpy>=1.24", "pyyaml>=6.0"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Intended Audience :: Manufacturing",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+]
+
+[project.urls]
+Repository = "https://github.com/MdNurHasanMamun/kpi-guard"
+
+[project.scripts]
+kpi-guard = "kpi_guard.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
