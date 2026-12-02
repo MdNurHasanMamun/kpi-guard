@@ -1,0 +1,7 @@
+date,plant,units_produced,scrap_units,orders_shipped,orders_on_time,lead_time_days
+2026-11-02,plant_a,1200,31,40,38,14
+2026-11-02,plant_b,950,29,33,30,16
+2026-11-03,plant_a,1180,35,42,39,15
+2026-11-03,plant_b,990,71,35,31,17
+2026-11-04,plant_a,1220,30,41,40,14
+2026-11-04,plant_b,970,33,34,32,23

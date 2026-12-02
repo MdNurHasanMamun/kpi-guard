@@ -1,0 +1,17 @@
+# Plant B's registry. Its scrap rate now includes rework in the numerator, so "scrap_rate" no longer means the same
+# thing as at Plant A, and a company dashboard that averages the two plants would compare two different numbers.
+kpis:
+  - id: scrap_rate
+    name: Scrap rate
+    owner: Plant B quality lead
+    formula: (scrap_units + rework_units) / units_produced
+    numerator: scrap_plus_rework
+    denominator: units_produced
+    source: mes.production_daily
+    grain: plant-day
+    unit: ratio
+    version: 2
+    effective_date: 2026-10-01
+    action_threshold: 0.05
+    approved_by: Plant B controller
+    approved_on: 2026-09-25

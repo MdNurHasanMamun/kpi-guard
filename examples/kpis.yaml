@@ -1,0 +1,50 @@
+# Example KPI registry for a small manufacturer (synthetic). Every KPI shown on a dashboard has one entry here.
+kpis:
+  - id: scrap_rate
+    name: Scrap rate
+    owner: Quality manager
+    formula: scrap_units / units_produced
+    numerator: scrap_units
+    denominator: units_produced
+    source: mes.production_daily
+    grain: plant-day
+    unit: ratio
+    version: 2
+    effective_date: 2026-09-01
+    target: 0.03
+    tolerance: 0.01
+    action_threshold: 0.05
+    higher_is_worse: true
+    approved_by: Plant controller
+    approved_on: 2026-08-28
+    failure_action: Hold the scrap tile and alert the quality manager
+
+  - id: on_time_delivery
+    name: On-time delivery
+    owner: Logistics lead
+    formula: orders_on_time / orders_shipped
+    numerator: orders_on_time
+    denominator: orders_shipped
+    source: erp.shipments
+    grain: plant-week
+    unit: ratio
+    version: 1
+    effective_date: 2026-01-01
+    action_threshold: 0.90
+    higher_is_worse: false
+    approved_by: Operations director
+    approved_on: 2025-12-15
+
+  - id: supplier_lead_time
+    name: Average supplier lead time (days)
+    owner: Purchasing analyst
+    formula: lead_time_days
+    source: purchasing.supplier_feed
+    grain: supplier-day
+    unit: days
+    version: 1
+    effective_date: 2026-03-01
+    action_threshold: 21
+    higher_is_worse: true
+    approved_by: Purchasing manager
+    approved_on: 2026-02-20
